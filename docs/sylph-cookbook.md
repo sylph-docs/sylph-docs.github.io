@@ -3,6 +3,7 @@
 
   * [Read sketching options](#read-sketching-options)
       - [Sketching many paired-end reads](#sketching-many-paired-end-reads)
+      - [Renaming (identical) reads with -S](#renaming-identical-reads-with-s)
       - [Sketching single-end reads](#sketching-single-end-reads)
   * [Database sketching options](#database-sketching-options)
       - [Creating a database of fasta files](#creating-a-database-of-fasta-files)
@@ -17,6 +18,7 @@
       - [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads-in-database)
       - [Important notes for estimating unknown percentage](#important-notes-for-estimating-unknown-percentage)
       - [Estimating read counts instead of abundances](#estimating-read-counts-instead-of-abundances)
+      - [Estimating coverage for small contigs](#estimating-coverage-for-small-contigs)
   * [Taxonomy integration with sylph-tax](#taxonomy-integration-with-sylph-tax)
       - [Standard taxonomic integration (one metagenome, one database)](#standard-taxonomic-integration-one-metagenome-one-database)
       - [Taxonomic integration: more than 1 metagenome, more than 1 database](#taxonomic-integration-more-than-1-metagenome-more-than-1-database)
@@ -248,9 +250,9 @@ head PREFIX_read_name1.fq.sylphmpa
 #### Taxonomic integration: more than 1 metagenome, more than 1 database
 ```sh 
 sylph profile  gtdb-r232-c200-dbv2.syl2db\
-               fungi-refseq-2024-07-25-c200-v0.3.syldb \
+               fungi-refseq-2025-10-11-c200-dbv1.syldb \
               -1 A1.fq B1.fq -2 A2.fq B2.fq -o result.tsv
-sylph-tax taxprof result.tsv -t GTDB_r232 FungiRefSeq-2024-07-25
+sylph-tax taxprof result.tsv -t GTDB_r232 FungiRefSeq-latest
 
 # multiple .sylphmpa files are output
 head A1.fq.sylphmpa

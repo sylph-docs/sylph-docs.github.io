@@ -29,7 +29,7 @@ reads.fq   genome.fa   78.1242   81.8234   97.53   264.000   NA-NA   HIGH   NA-N
 - **Mean_cov_geq1**: mean k-mer multiplicity for k-mers with >= 1 multiplicity.
 - **Containment_ind**: `int/int` showing the containment index (number of k-mers found in sample divided by total k-mers), e.g. `959/1053`.
 - **Naive_ANI**: containment ANI without coverage adjustment.
-- **kmers_reassigned**: the number of k-mers reassigned away from the genome. 
+- **kmers_reassigned**: the number of k-mers reassigned from this genome to another genome by sylph. 
      * *Not present for `sylph query`*
 - **Contig_name**: name of the first contig in the genome (or just the contig name for the -i option).
 
