@@ -9,7 +9,7 @@
     See the [prebuilt databases](pre‐built-databases.md) for available versions of GTDB.
 
 ```sh
-conda install -c bioconda sylph
+conda install -c bioconda sylph sylph-tax
 
 # download GTDB pre-built database (~19 GB)
 wget http://faust.compbio.cs.cmu.edu/sylph-stuff/gtdb-r232-c200-dbv2.syl2db
@@ -19,9 +19,15 @@ sylph profile -d gtdb-r232-c200-dbv2.syl2db -1 *_1.fastq.gz -2 *_2.fastq.gz -t (
 
 # multi-sample single-end profiling
 sylph profile -d gtdb-r232-c200-dbv2.syl2db -r *.fastq -t (threads) > profiling.tsv
+
+# download taxonomy files (only needs to be done once, ~50 MB)
+sylph-tax download --download-to /db/taxonomy
+
+# add GTDB-r232 taxonomy; one prefix-(sample).sylphmpa file per sample
+sylph-tax taxprof profiling.tsv -t GTDB_r232 -o prefix-
 ```
 
-The output file `profiling.tsv` shows what database genomes are present. This does not have taxonomic information (e.g. species/genus/family). If you want a taxonomic annotations, use [sylph-tax](sylph-tax.md). 
+The output file `profiling.tsv` shows what database genomes are present. This does not have taxonomic information (e.g. species/genus/family). `sylph-tax` turns it into a taxonomic profile. See [sylph-tax](sylph-tax.md) for other databases and options. 
 
 ## Install options
 
