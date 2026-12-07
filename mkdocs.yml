@@ -8,16 +8,19 @@ theme:
   logo: assets/jay_small_icon.png
   favicon: assets/jay_small_icon.png
 
+exclude_docs: |
+  old/
+
 nav:
   - Introduction: index.md
   - What sylph can and cannot do: sylph-can-cannot.md
-  - Install + Quick start: install+quickstart.md
+  - Install + Quick start: https://sylph-docs.github.io/assets/sylph_workflow.html
+  - Tutorials:
+    - Tutorial 1 - concepts (5 minutes): 5‐minute-sylph-tutorial.md
+    - Tutorial 2 - taxonomic profiling with GTDB: taxonomic-profiling-tutorial.md
   - Pre-built databases: pre‐built-databases.md
   - Cookbook: sylph-cookbook.md
   - Output format: Output-format.md
-  - Tutorials: 
-    - Tutorial - taxonomic profiling with GTDB: taxonomic-profiling-tutorial.md
-    - Extra Tutorial - ANI, querying, and profiling: 5‐minute-sylph-tutorial.md
   - Taxonomy integration (sylph-tax): 
     - Sylph-tax: sylph-tax.md
     - Install + Quick start: sylph-tax-quick-start.md

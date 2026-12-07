@@ -20,6 +20,8 @@ Sylph can **not**:
 
 ## How does sylph work?
 
+sylph uses a k-mer containment method. sylph's novelty lies in **using a statistical technique to estimate k-mer containment for low coverage genomes**, giving accurate results for low abundance organisms. 
+
 The below figure summarizes sylph's main steps. 
 
 <img src='https://github.com/bluenote-1577/sylph/assets/12787948/04ff3385-a060-443d-940b-665a2a80a1ca' width=80%/>

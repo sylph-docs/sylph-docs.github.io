@@ -1,5 +1,5 @@
 !!! tip
-    Click [here to view an infographic summarizing all of the below information.](../assets/sylph_workflow.html)
+    Click [here to view an infographic summarizing all of the below information.](assets/sylph_workflow.html)
 
 ## Very quick start
 

@@ -38,9 +38,9 @@ Assuming you have the GTDB-R232 genome database present in a folder called `gtdb
 2. Create a database with: `sylph sketch -l gtdb_all.txt -t 50 -o gtdb_database`
 3. (Optional) Convert it to the faster, two-stage `.syl2db` format: `sylph convert-db-two-screen gtdb_database.syldb -o gtdb_database_v2`
 
-## 2. Download and index mouse-gut metagenome
+## 2. Download mouse-gut metagenomes
 
-Let's download and index two mouse gut metagenomes:
+Let's download two mouse gut metagenomes:
 
 ```sh
 wget https://storage.googleapis.com/sylph-stuff/mouse_1.fq.gz
@@ -56,7 +56,7 @@ wget https://storage.googleapis.com/sylph-stuff/B-mouse_2.fq.gz
     **Do not naively interleave paired-end reads.** Sylph will give more accurate results if you do not naively concatenate/interleave your reads without careful merging. 
 
 
-## 2. Profile the reads against the database 
+## 3. Profile the reads against the database 
 
 We now have two sets of paired-reads and a database downloaded.  We can profile the reads against the database in two ways:
 
@@ -89,7 +89,7 @@ To multi-sample profile with sylph, run the following:
 sylph profile gtdb-r232-c200-dbv2.syl2db *mouse_1.fq.gz.paired.sylsp  -t 10 -o results.tsv
 ```
 
-## 3. Inspecting the sylph TSV output
+## 4. Inspecting the sylph TSV output
 
 The `results.tsv` file gives something like:
 
@@ -109,7 +109,7 @@ mouse_1.fq	gtdb_genomes_reps_r232/database/GCA/910/587/685/GCA_910587685.1_genom
 
 You can check [the output format documentation](Output-format.md) for the definitions of each of the columns. 
 
-## 4. Get a taxonomic profile
+## 5. Get a taxonomic profile
 
 Sylph's TSV output has no taxonomic information, only genome information. To get a taxonomic profile, we integrate GTDB's taxonomy with sylph's output. [More information can be found here](sylph-tax.md).
 
@@ -169,7 +169,7 @@ This file is a taxonomic profile similar to what MetaPhlAn outputs. Each taxonom
 
 Note that the `t__GCA_...` ranks, which are strain/genome-level ranks, have an associated ANI output. The other ranks do not. 
 
-## 5. Conclusion
+## 6. Conclusion
 
 We have just shown how sylph can do multi-sample profiling against the GTDB-R232 database very efficiently while giving ANI information as well. 
 

@@ -7,10 +7,10 @@
       - [Sketching single-end reads](#sketching-single-end-reads)
   * [Database sketching options](#database-sketching-options)
       - [Creating a database of fasta files](#creating-a-database-of-fasta-files)
+      - [Converting to a two-stage database (.syl2db)](#converting-to-a-two-stage-database-syl2db)
       - [Custom databases: to dereplicate or not?](#custom-databases-to-dereplicate-or-not)
       - [Creating a database of contigs or if genomes are all in one fasta file](#creating-a-database-of-contigs-or-if-genomes-are-all-in-one-fasta-file)
       - [Sketching a large database](#sketching-a-large-database)
-      - [Converting to a two-stage database (.syl2db)](#converting-to-a-two-stage-database-syl2db)
   * [Profiling/querying](#profiling-and-querying)
       - [Standard profiling and querying](#standard-profiling-and-querying)
       - [Lazy profiling and querying without sketching](#lazy-profiling-and-querying-without-sketching)
@@ -166,14 +166,14 @@ sylph profile database.syldb -1 *_1.fq.gz -2 *_2.fq.gz
 sylph sketch -c 100 virus_genomes.fa -i -o viruses
 sylph sketch -c 200 prokaryotic_genomes/* -o proks -t 50
 sylph sketch -c 100 read.fq 
-sylph profile *.syl2db *.syldb *.sylsp -t 50 --min-number-kmers 20 -o results.tsv
+sylph profile *.syl2db *.syldb *.sylsp -t 50 -o results.tsv
 ```
 
 Notes:
 
 - Sketch viruses at `-c 100`, reads at `-c 100`, but genomes at `-c 200`. sylph actually runs without issues if the -c for all genomes is >= the -c for reads, which is a useful technique. 
 - Sketching smaller genomes with smaller `-c` is preferable. 
-- Be sure to set `--min-number-kmers` to smaller than default (50) if you care about outputting results for small genomes. 
+- `--min-number-kmers` (`-M`) is 10 by default since v1.0.0, which works for most small genomes. Lower it only if you care about outputting results for very small genomes. 
 - If you're using a `.syl2db` (two-stage) database, keep small genomes/viruses out of it and in a plain `.syldb` instead. You can mix `.syl2db` and `.syldb` databases together in the same `profile`/`query` call.
 
 #### Estimating percentage of unknown reads in database

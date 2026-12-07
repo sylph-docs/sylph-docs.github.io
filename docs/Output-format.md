@@ -13,6 +13,8 @@ reads.fq   genome.fa   78.1242   81.8234   97.53   264.000   NA-NA   HIGH   NA-N
      * *Not present for `sylph query`*
 - **Sequence_abundance**: normalized sequence abundance as a percentage. The "percentage of reads" assigned to each genome - same as Kraken abundance
      * *Not present for `sylph query`*
+     * With `-u`, this is multiplied by the percentage of reads detected, so the column sums to less than 100. See [the cookbook](sylph-cookbook.md#estimating-percentage-of-unknown-reads-in-database).
+     * With `--estimate-read-counts`, this is an estimated read count instead of a percentage. See [the cookbook](sylph-cookbook.md#estimating-read-counts-instead-of-abundances).
 - **Adjusted_ANI**: adjusted containment ANI estimate.
     * If coverage adjustment is possible (cov is < 3x): returns coverage-adjusted ANI
     * If coverage is too low/high: returns Naive_ANI (see below)

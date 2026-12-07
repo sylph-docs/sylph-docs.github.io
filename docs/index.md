@@ -14,7 +14,7 @@
 </p>
 
 !!! tip
-    Sylph v1 is released September 2026. Profiling is now much more efficient through the `syl2db` database format. Click [here for a quick 1-page guide on how to install and use sylph.](../assets/sylph_workflow.html)
+    Sylph v1 is released September 2026. Profiling is now much more efficient through the `syl2db` database format. Click [here for a quick 1-page guide on how to install and use sylph.](assets/sylph_workflow.html)
 
 ### Why sylph?
 
@@ -28,13 +28,9 @@
 
 5. **Short or long reads**: Sylph was also the most accurate method [on Oxford Nanopore's independent benchmarks](https://nanoporetech.com/resource-centre/genomic-and-epigenomic-insights-into-microbial-biology-with-nanopore-metagenomic-and-isolate-sequencing).
 
-### How does sylph work?
-
-sylph uses a k-mer containment method. sylph's novelty lies in **using a statistical technique to estimate k-mer containment for low coverage genomes** , giving accurate results for low abundance organisms. See [here for more information on what sylph can and can not do](sylph-can-cannot.md). 
-
 ## How do I use sylph?
 
-See the left side bar for more information. See [the quick start and installation instructions](install+quickstart.md) for a quick start. 
+See the left side bar for more information. See [the quick start and installation instructions](assets/sylph_workflow.html) for a quick start. See [what sylph can and cannot do](sylph-can-cannot.md) for how sylph works and its limitations. 
 
 
 ## Changelog
